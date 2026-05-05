@@ -11,6 +11,9 @@
 -------------------------------------------------------------------------- */
 function sumarTotal(numeros) {
   // TU CÓDIGO AQUÍ 👇
+    return numeros.reduce((acc, numero) =>{
+      return acc + numero
+    }, 0)
 }
 
 /* --------------------------------------------------------------------------
@@ -20,6 +23,9 @@ function sumarTotal(numeros) {
 -------------------------------------------------------------------------- */
 function multiplicarTodo(numeros) {
   // TU CÓDIGO AQUÍ 👇
+  return numeros.reduce((acc, numero) =>{
+    return acc * numero
+  })
 }
 
 /* --------------------------------------------------------------------------
@@ -30,6 +36,9 @@ function multiplicarTodo(numeros) {
 -------------------------------------------------------------------------- */
 function encontrarMaximo(numeros) {
   // TU CÓDIGO AQUÍ 👇
+  return numeros.reduce((acc, numero) =>{
+    return numero > acc ? numero : acc;
+  })
 }
 
 /* --------------------------------------------------------------------------
@@ -40,6 +49,10 @@ function encontrarMaximo(numeros) {
 -------------------------------------------------------------------------- */
 function contarOcurrencias(arr) {
   // TU CÓDIGO AQUÍ 👇
+  return arr.reduce((acc, letra) => {
+    acc[letra] ? acc[letra]++ : acc[letra] = 1
+    return acc
+  },{})
 }
 
 /* --------------------------------------------------------------------------
@@ -49,6 +62,9 @@ function contarOcurrencias(arr) {
 -------------------------------------------------------------------------- */
 function aplanar(arrayDeArrays) {
   // TU CÓDIGO AQUÍ 👇
+  return arrayDeArrays.reduce((acc, numero) => {
+    return acc.concat(numero)
+  }, [])
 }
 
 /* --------------------------------------------------------------------------
@@ -59,8 +75,11 @@ function aplanar(arrayDeArrays) {
 -------------------------------------------------------------------------- */
 function totalCarrito(items) {
   // TU CÓDIGO AQUÍ 👇
-}
+  return items.reduce((acc, item) =>{
+    return acc + (item.precio * item.cantidad)
 
+  }, 0)
+}
 /* --------------------------------------------------------------------------
    KATA 7 — Agrupar por Categoría
    Dado un array de objetos { nombre, categoria }, retorná un objeto donde
@@ -70,6 +89,12 @@ function totalCarrito(items) {
 -------------------------------------------------------------------------- */
 function agruparPorCategoria(productos) {
   // TU CÓDIGO AQUÍ 👇
+  return productos.reduce((acc, item) => {
+    acc[item.categoria] = acc[item.categoria] || [];
+    acc[item.categoria].push(item.nombre);
+    return acc
+
+  }, {});
 }
 
 /* --------------------------------------------------------------------------
@@ -80,6 +105,9 @@ function agruparPorCategoria(productos) {
 -------------------------------------------------------------------------- */
 function promedio(numeros) {
   // TU CÓDIGO AQUÍ 👇
+  const suma = numeros.reduce((acc, numero) => acc + numero, 0);
+  const resultado = suma / numeros.length
+  return Math.round((resultado * 100)) / 100
 }
 
 /* --------------------------------------------------------------------------
@@ -90,6 +118,9 @@ function promedio(numeros) {
 -------------------------------------------------------------------------- */
 function construirOracion(palabras) {
   // TU CÓDIGO AQUÍ 👇
+  return palabras.reduce((acc, palabra) => {
+    return acc === '' ? palabra : acc + ' ' + palabra
+  }, '')
 }
 
 /* --------------------------------------------------------------------------
@@ -100,6 +131,11 @@ function construirOracion(palabras) {
 -------------------------------------------------------------------------- */
 function calcularBalance(transacciones) {
   // TU CÓDIGO AQUÍ 👇
+
+  return transacciones.reduce((acc, transaccion) => {
+    return transaccion.tipo === 'ingreso' ? acc + transaccion.monto : acc - transaccion.monto
+
+  }, 0)
 }
 
 // 🚨 ¡NO TOCAR ESTA LÍNEA!

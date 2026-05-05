@@ -18,7 +18,20 @@ const inputBusqueda = document.querySelector("#input-busqueda");
 function renderizarPeliculas(arrayPeliculas) {
   // 💡 Tip: Primero limpia el HTML del contenedor usando contenedor.innerHTML = '';
   // TU CÓDIGO AQUÍ 👇
-}
+  contenedor.innerHTML = "";
+
+  arrayPeliculas.forEach(pelicula => {
+    const tarjeta = document.createElement("div");
+
+    tarjeta.classList.add("tarjeta");
+
+    tarjeta.innerHTML = `
+    <h3>${pelicula.titulo}</h3>
+    <p>${pelicula.año}</p>
+    `;
+    contenedor.appendChild(tarjeta); 
+  });
+};
 
 // 4. EL BUSCADOR (Event Listener + Filter)
 // Consigna: Escuchar cuando el usuario escribe en el input.
@@ -28,6 +41,10 @@ inputBusqueda.addEventListener("input", (evento) => {
   const textoBuscado = evento.target.value.toLowerCase();
 
   // TU CÓDIGO AQUÍ 👇
+  const resultados = peliculas.filter(pelicula => pelicula.titulo.toLowerCase().includes(textoBuscado));
+
+  renderizarPeliculas(resultados);
+
 });
 
 // 5. INICIALIZACIÓN

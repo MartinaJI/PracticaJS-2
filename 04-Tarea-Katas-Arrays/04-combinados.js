@@ -14,6 +14,11 @@
 -------------------------------------------------------------------------- */
 function ticketCompra(productos) {
   // TU CÓDIGO AQUÍ 👇
+  return productos.filter(producto => producto.disponible === true )
+  .map(producto => producto.precio * producto.cantidad)
+    .reduce((acc, producto)=> {
+        return acc + producto
+      }, 0)
 }
 
 /* --------------------------------------------------------------------------
@@ -25,7 +30,22 @@ function ticketCompra(productos) {
    → { aprobados: ['Ana'], reprobados: ['Luis'], promedio: 6 }
 -------------------------------------------------------------------------- */
 function resumenNotas(alumnos) {
-  // TU CÓDIGO AQUÍ 👇
+  // TU CÓDIGO AQUÍ 👇 
+  let resultado = alumnos.reduce((acc, alumno) =>{
+    alumno.nota >= 6 
+    ? acc.aprobados.push(alumno.nombre) 
+    : acc.reprobados.push(alumno.nombre)
+
+    acc.promedio += alumno.nota
+    return acc
+  },{aprobados: [], reprobados: [], promedio: 0})
+  return{
+    aprobados: resultado.aprobados,
+    reprobados: resultado.reprobados,
+    promedio: Number((resultado.promedio / alumnos.length).toFixed(2))
+
+  }
+  
 }
 
 /* --------------------------------------------------------------------------
@@ -36,7 +56,13 @@ function resumenNotas(alumnos) {
 -------------------------------------------------------------------------- */
 function unicasEnMayusculas(palabras) {
   // TU CÓDIGO AQUÍ 👇
-}
+  return palabras
+    .filter((palabra,index)=>
+    palabras.indexOf(palabra) === index
+  )
+  .map((palabra) => palabra.toUpperCase())
+  }
+
 
 /* --------------------------------------------------------------------------
    KATA 4 — Top 3 Más Caros
@@ -46,9 +72,13 @@ function unicasEnMayusculas(palabras) {
 -------------------------------------------------------------------------- */
 function top3MasCaros(productos) {
   // TU CÓDIGO AQUÍ 👇
+   return productos
+   .sort((a,b) => b.precio - a.precio)
+   .slice(0,3)
+   .map(producto => producto.nombre)
 }
 
-/* --------------------------------------------------------------------------
+/* ------------------------------------------------------------------------
    KATA 5 — Usuarios Premium con Descuento
    Dado un array de usuarios { nombre, esPremium, saldo },
    retorná un array con los usuarios premium y su saldo con 10% de descuento
@@ -58,18 +88,28 @@ function top3MasCaros(productos) {
 -------------------------------------------------------------------------- */
 function bonosPremium(usuarios) {
   // TU CÓDIGO AQUÍ 👇
+  return usuarios.filter(usuario => usuario.esPremium === true)
+  .map(usuario => {
+    usuario.saldo = Math.round(usuario.saldo * 1.1 * 100) / 100;
+    return usuario;
+  });
 }
 
 /* --------------------------------------------------------------------------
    KATA 6 — Estadísticas de Ventas
    Dado un array de ventas { producto, monto, region },
    retorná un objeto con el total vendido por región.
-   Ej: [{producto:'TV',monto:500,region:'norte'},{producto:'Radio',monto:100,region:'norte'},{producto:'PC',monto:800,region:'sur'}]
+   Ej: [{producto:'TV',monto:500,region:'norte'},
+   {producto:'Radio',monto:100,region:'norte'},{producto:'PC',monto:800,region:'sur'}]
    → { norte: 600, sur: 800 }
 -------------------------------------------------------------------------- */
 function ventasPorRegion(ventas) {
   // TU CÓDIGO AQUÍ 👇
-}
+  return ventas.reduce((acc, venta) => {
+    acc[venta.region] = (acc[venta.region] || 0) + venta.monto;
+    return acc;
+  },{})
+  }
 
 /* --------------------------------------------------------------------------
    KATA 7 — Inventario Crítico
@@ -81,6 +121,10 @@ function ventasPorRegion(ventas) {
 -------------------------------------------------------------------------- */
 function inventarioCritico(productos) {
   // TU CÓDIGO AQUÍ 👇
+  return productos
+    .filter(producto => producto.stock < producto.minimo)
+    .map(producto => producto.nombre.toUpperCase())
+    .sort()
 }
 
 /* --------------------------------------------------------------------------
@@ -93,6 +137,11 @@ function inventarioCritico(productos) {
 -------------------------------------------------------------------------- */
 function limpiarHistorial(historial) {
   // TU CÓDIGO AQUÍ 👇
+  return historial
+    .filter((item) => item.trim() !== '')
+    .map((item) => item.toLowerCase())
+    .filter((item, index, arr) => arr.indexOf(item) === index)
+    .sort();    
 }
 
 /* --------------------------------------------------------------------------
@@ -104,6 +153,10 @@ function limpiarHistorial(historial) {
 -------------------------------------------------------------------------- */
 function rankingJugadores(jugadores) {
   // TU CÓDIGO AQUÍ 👇
+  return jugadores .filter(jugador => jugador.activo === true)
+  .sort((a,b) => b.puntos - a.puntos)
+  .slice(0,3)
+  .map((jugador, index) => `${index + 1}. ${jugador.nombre} — ${jugador.puntos} pts`)
 }
 
 /* --------------------------------------------------------------------------
@@ -115,6 +168,11 @@ function rankingJugadores(jugadores) {
 -------------------------------------------------------------------------- */
 function salarioPromedioTech(empleados) {
   // TU CÓDIGO AQUÍ 👇
+  const techEmpleados = empleados.filter(empleado => empleado.departamento === 'tecnología' && empleado.activo);
+  if (techEmpleados.length === 0) return 0;
+  const salarioTotal = techEmpleados.reduce((acc, empleado) => acc + empleado.salario, 0);
+  const salarioPromedio = salarioTotal / techEmpleados.length;
+  return Math.round(salarioPromedio * 100) / 100;
 }
 
 // 🚨 ¡NO TOCAR ESTA LÍNEA!
