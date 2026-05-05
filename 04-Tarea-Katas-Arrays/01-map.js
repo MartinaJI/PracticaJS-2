@@ -12,6 +12,7 @@
 -------------------------------------------------------------------------- */
 function aplicarDescuento(precios) {
   // TU CÓDIGO AQUÍ 👇
+  return precios.map(precio => precio * 0.8)
 }
 
 /* --------------------------------------------------------------------------
@@ -21,6 +22,7 @@ function aplicarDescuento(precios) {
 -------------------------------------------------------------------------- */
 function doblar(numeros) {
   // TU CÓDIGO AQUÍ 👇
+  return numeros.map(numero => numero * 2)
 }
 
 /* --------------------------------------------------------------------------
@@ -30,7 +32,10 @@ function doblar(numeros) {
    Ej: [{nombre:'Ana',apellido:'Gil'}] → ['Ana Gil']
 -------------------------------------------------------------------------- */
 function nombresCompletos(personas) {
-  // TU CÓDIGO AQUÍ 👇
+  // TU CÓDIGO( AQUÍ 👇
+ return personas.map(persona =>{
+  return `${persona.nombre} ${persona.apellido}`
+});
 }
 
 /* --------------------------------------------------------------------------
@@ -40,6 +45,7 @@ function nombresCompletos(personas) {
 -------------------------------------------------------------------------- */
 function cuadrados(numeros) {
   // TU CÓDIGO AQUÍ 👇
+  return numeros.map(numero => Math.pow(numero, 2))
 }
 
 /* --------------------------------------------------------------------------
@@ -50,6 +56,7 @@ function cuadrados(numeros) {
 -------------------------------------------------------------------------- */
 function celsiusAFahrenheit(celsius) {
   // TU CÓDIGO AQUÍ 👇
+  return celsius.map(celsius => celsius * 9/5 + 32)
 }
 
 /* --------------------------------------------------------------------------
@@ -60,6 +67,11 @@ function celsiusAFahrenheit(celsius) {
 -------------------------------------------------------------------------- */
 function agregarIVA(precios) {
   // TU CÓDIGO AQUÍ 👇
+  return precios.map(precio =>{
+    let conIva =  precio * 1.21;
+    return Number(conIva.toFixed(2))
+  }
+  )
 }
 
 /* --------------------------------------------------------------------------
@@ -69,6 +81,7 @@ function agregarIVA(precios) {
 -------------------------------------------------------------------------- */
 function envolverEnLi(items) {
   // TU CÓDIGO AQUÍ 👇
+  return items.map(item => `<li>${item}</li>`)
 }
 
 /* --------------------------------------------------------------------------
@@ -79,6 +92,7 @@ function envolverEnLi(items) {
 -------------------------------------------------------------------------- */
 function extraerNombres(productos) {
   // TU CÓDIGO AQUÍ 👇
+  return productos.map(producto => producto.nombre)
 }
 
 /* --------------------------------------------------------------------------
@@ -89,6 +103,7 @@ function extraerNombres(productos) {
 -------------------------------------------------------------------------- */
 function numerarLista(items) {
   // TU CÓDIGO AQUÍ 👇
+  return items.map((item, index) => `${index + 1}. ${item}`)
 }
 
 /* --------------------------------------------------------------------------
@@ -100,6 +115,13 @@ function numerarLista(items) {
 -------------------------------------------------------------------------- */
 function normalizarUsuarios(usuarios) {
   // TU CÓDIGO AQUÍ 👇
+  return usuarios.map(usuario => {
+    return{
+      nombre: usuario.nombre.toUpperCase(),
+      edad: usuario.edad, 
+      esMayor: usuario.edad >= 18
+    }
+  })
 }
 
 // 🚨 ¡NO TOCAR ESTA LÍNEA!

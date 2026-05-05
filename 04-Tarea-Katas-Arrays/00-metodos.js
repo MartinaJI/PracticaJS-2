@@ -16,6 +16,7 @@ function aplicarDescuento(precios) {
 ========================================================================== */
 function filtrarDisponibles(productos) {
   // TU CÓDIGO AQUÍ 👇
+  return productos.filter(producto=>producto.enStock)
 }
 
 /* ==========================================================================
@@ -25,6 +26,10 @@ function filtrarDisponibles(productos) {
 ========================================================================== */
 function calcularTotal(carrito) {
   // TU CÓDIGO AQUÍ 👇
+  return carrito.reduce((acumulador, precios) =>{
+    return acumulador + precios
+  }, 0)
+  
 }
 
 /* ==========================================================================
@@ -35,6 +40,8 @@ function calcularTotal(carrito) {
 ========================================================================== */
 function llamarSiguiente(salaDeEspera) {
   // TU CÓDIGO AQUÍ 👇
+  let pacientes = salaDeEspera.shift();
+  return "Atendiendo a: " + pacientes;
 }
 
 // 🚨 ¡NO TOCAR ESTA LÍNEA!
